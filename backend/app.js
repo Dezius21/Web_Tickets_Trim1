@@ -6,6 +6,8 @@ const mongoose = require("mongoose");
 const ticketsRouter = require("./routes/ticket.routes.js")
 const propertiesRouter = require("./routes/property.routes.js")
 const usersRouter = require("./routes/user.routes.js")
+const swaggerUi = require('swagger-ui-express');
+const swaggerSpec = require('./swagger.js');
 
 const app = express();
 
@@ -16,6 +18,7 @@ const origenes = (process.env.CLIENT_URL || "")
 
 app.use(cors({ origin: origenes }));
 app.use(express.json());
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use("/api/tickets", ticketsRouter);
 app.use("/api/properties", propertiesRouter);
 app.use("/api/users", usersRouter);
